@@ -7,7 +7,7 @@ export function Banner({slides}){
  const item=slides[index];
  function go(n){setIndex((n+slides.length)%slides.length)}
  return <section className={"hero hero"+index} aria-label="가게 소식 배너" onMouseEnter={()=>setInteraction(true)} onMouseLeave={()=>setInteraction(false)} onFocus={()=>setInteraction(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setInteraction(false)}}>
- <div className="orb" aria-hidden="true"/><div className="herotext" key={index}><span>{item.label}</span><h2>{item.title}</h2><p>{item.subtitle}</p><a href={item.href}>{item.cta} →</a></div>
+ <div className="processPhoto" aria-hidden="true"/><div className="herotext" key={index}><span>{item.label}</span><h2>{item.title}</h2><p>{item.subtitle}</p><a href={item.href}>{item.cta} →</a></div>
  <div className="controls"><button type="button" aria-label="이전 배너" onClick={()=>go(index-1)}>‹</button><span aria-live={paused?"polite":"off"}>{index+1} / {slides.length}</span><button type="button" aria-label="다음 배너" onClick={()=>go(index+1)}>›</button><button type="button" onClick={()=>setPaused(p=>!p)}>{paused?"재생":"멈춤"}</button></div></section>
 }
 function day(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}

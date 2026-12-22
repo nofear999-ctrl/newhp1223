@@ -3,7 +3,7 @@ import { shop, banners, products, lowerBanner, shorts } from "./data";
 import { Banner, Notice } from "./interactive";
 import {Cards, PagedProducts} from "./catalog";
 export default function Home(){
-return <><div className="draft">디자인 미리보기 · 상품과 가격은 확정 전 · 주문 불가</div><header><div className="bar wrap"><Link className="logo" href="/">죽생가 <small>{shop.name}</small></Link><div className="utility"><form action="/search" role="search"><label className="srOnly" htmlFor="shop-search">상품 검색</label><input id="shop-search" name="q" type="search" placeholder="상품명으로 검색" required/><button aria-label="검색" type="submit">⌕</button></form><Link href="/login">로그인</Link><Link href="/cart">장바구니</Link></div></div>
+return <><div className="draft">디자인 미리보기 · 상품과 가격은 확정 전 · 주문 불가</div><header><div className="bar wrap"><Link className="logo" href="/"><span>죽은척하는<br/>생선가게</span><span className="shopkeeper" aria-hidden="true"/></Link><div className="utility"><form action="/search" role="search"><label className="srOnly" htmlFor="shop-search">상품 검색</label><input id="shop-search" name="q" type="search" placeholder="상품명으로 검색" required/><button aria-label="검색" type="submit">⌕</button></form><Link href="/login">로그인</Link><Link href="/cart">장바구니</Link></div></div>
 <nav className="category wrap" aria-label="상품 메뉴">
 <Link href="/collections/holiday">명절 특가전</Link><a href="#popular">인기상품</a><Link href="/collections/seasonal">제철 상품</Link><a href="#products">전체상품</a><Link href="/collections/sale">특가상품</Link><a href="#videos">동영상</a>
 </nav></header>

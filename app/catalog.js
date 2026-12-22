@@ -2,7 +2,7 @@
 import {useRef,useState} from "react";
 import Link from "next/link";
 function Fish(){return <svg viewBox="0 0 240 104" aria-hidden="true"><path d="M173 51L225 17 218 55 228 87 173 60c-37 39-93 43-141 6L12 53l20-16c46-36 102-34 141 14Z" fill="currentColor"/><path d="M78 21 125 5 141 27M90 78l34 18 18-21" fill="currentColor" opacity=".72"/><circle cx="57" cy="43" r="5" fill="var(--fish-eye,#faf5e9)"/><path d="M87 33Q107 51 86 71M109 46l39 4" fill="none" stroke="var(--fish-eye,#faf5e9)" strokeWidth="3" strokeLinecap="round" opacity=".8"/></svg>}
-export function Cards({items}){return <div className="cards">{items.map(p=><Link key={p.id} href={"/products/"+p.id} className="card"><div className={"art "+p.hue}><Fish/><span>상품 사진 자리</span></div><div className="details"><strong>{p.name}</strong>{p.unit&&<span>{p.unit}</span>}<b>{p.price===null?"가격 미정":p.price.toLocaleString("ko-KR")+"원"}</b></div></Link>)}</div>}
+export function Cards({items}){return <div className="cards">{items.map(p=><Link key={p.id} href={"/products/"+p.id} className="card"><div className={"art "+p.hue}>{p.image?<img src={p.image} alt="" loading="lazy"/>:<><Fish/><span>사진 준비 중</span></>}</div><div className="details"><strong>{p.name}</strong><span>{p.unit?p.unit+" (예시)":"구성 확인 중"}</span><b>{p.price===null?"가격 확인 중":p.price.toLocaleString("ko-KR")+"원 (예시)"}</b></div></Link>)}</div>}
 
 export function PagedProducts({items}){
  const [page,setPage]=useState(1),heading=useRef(null);
